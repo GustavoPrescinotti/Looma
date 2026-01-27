@@ -199,6 +199,62 @@ document.addEventListener('DOMContentLoaded', function() {
     // Encontra o botão de simular na página de simulação
     const botaoSimular = document.querySelector('button[type="submit"]');
 
+    const btnStatus = document.getElementById('btnStatus');
+    const statusText = document.getElementById('status-text');
+    if (btnStatus && statusText) {
+        btnStatus.addEventListener('click', function () {
+            statusText.textContent = 'Verificando status da API...';
+            statusText.classList.remove('status-ok', 'status-erro');
+            fetch('/api/v1/health')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'ok') {
+                        statusText.textContent = `Plataforma online • ${new Date().toLocaleTimeString()}`;
+                        statusText.classList.add('status-ok');
+                    } else {
+                        statusText.textContent = 'Status indisponível no momento.';
+                        statusText.classList.add('status-erro');
+                    }
+                })
+                .catch(() => {
+                    statusText.textContent = 'Não foi possível consultar o status agora.';
+                    statusText.classList.add('status-erro');
+                });
+        });
+    }
+
+    const btnCopyApi = document.getElementById('btnCopyApi');
+    const copyFeedback = document.getElementById('copy-feedback');
+    if (btnCopyApi && copyFeedback) {
+        btnCopyApi.addEventListener('click', function () {
+            const endpoint = `${window.location.origin}/api/v1/health`;
+            const mostrarFeedback = (texto) => {
+                copyFeedback.textContent = texto;
+                setTimeout(() => {
+                    copyFeedback.textContent = '';
+                }, 2500);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(endpoint)
+                    .then(() => mostrarFeedback('Endpoint copiado!'))
+                    .catch(() => mostrarFeedback('Não foi possível copiar.'));
+            } else {
+                const area = document.createElement('textarea');
+                area.value = endpoint;
+                document.body.appendChild(area);
+                area.select();
+                try {
+                    document.execCommand('copy');
+                    mostrarFeedback('Endpoint copiado!');
+                } catch (error) {
+                    mostrarFeedback('Não foi possível copiar.');
+                }
+                document.body.removeChild(area);
+            }
+        });
+    }
+
     // Se encontrou o botão na página de simulação
     if (botaoSimular && botaoSimular.textContent.includes('Simular')) {
         // Adiciona o evento de clique no botão

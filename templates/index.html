@@ -67,6 +67,64 @@
         </div>
     </section>
 
+    <section id="recursos" class="secao-recursos">
+        <h2>Recursos Inteligentes para sua Operação</h2>
+        <p class="subtitulo">Mais automação, clareza e controle para o seu dia a dia.</p>
+
+        <div class="painel-recursos">
+            <div class="cartao-recurso">
+                <h3>Alertas Estratégicos</h3>
+                <p>Receba alertas de vencimentos, pagamentos antecipados e oportunidades de renegociação.</p>
+            </div>
+            <div class="cartao-recurso">
+                <h3>Insights de Fluxo de Caixa</h3>
+                <p>Acompanhe indicadores críticos para tomar decisões rápidas e reduzir riscos.</p>
+            </div>
+            <div class="cartao-recurso">
+                <h3>Simulações Avançadas</h3>
+                <p>Compare cenários e encontre a melhor taxa com projeções personalizadas.</p>
+            </div>
+            <div class="cartao-recurso">
+                <h3>Suporte Prioritário</h3>
+                <p>Equipe dedicada para acompanhar cada etapa da sua jornada financeira.</p>
+            </div>
+        </div>
+
+        <div class="status-api">
+            <div>
+                <h3>Status da Plataforma</h3>
+                <p id="status-text" class="status-text">Clique para verificar a disponibilidade em tempo real.</p>
+            </div>
+            <button type="button" id="btnStatus" class="botao botao-destaque">Verificar agora</button>
+        </div>
+    </section>
+
+    <section id="api" class="secao-api">
+        <h2>API Looma para Integrações</h2>
+        <p class="subtitulo">Conecte seu ERP ou CRM com nossos dados em minutos.</p>
+
+        <div class="api-conteudo">
+            <div class="api-card">
+                <h3>Endpoints principais</h3>
+                <ul>
+                    <li><strong>GET</strong> <code>/api/v1/health</code> — status do serviço</li>
+                    <li><strong>GET</strong> <code>/api/v1/resumo</code> — visão geral do produto</li>
+                    <li><strong>POST</strong> <code>/api/v1/contato</code> — envio de mensagens</li>
+                </ul>
+            </div>
+            <div class="api-card api-code">
+                <h3>Exemplo rápido</h3>
+                <pre><code>fetch('/api/v1/health')
+  .then(res => res.json())
+  .then(console.log);</code></pre>
+                <div class="api-actions">
+                    <button type="button" id="btnCopyApi" class="botao botao-alternativo">Copiar endpoint</button>
+                    <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="contato" class="secao-contato">
         <!-- Container de mensagens flash adicionado aqui -->
         <div class="messages-container">
