@@ -1,9 +1,10 @@
 # Importa classes e funções do Flask para criar a app, renderizar templates, redirecionar, usar sessões, etc.
-from flask import Flask, render_template, redirect, session, url_for, request, flash
+from flask import Flask, render_template, redirect, session, url_for, request, flash, jsonify
 # Importa funções do Flask-Bcrypt para gerar e verificar hashes de senhas.
 from flask_bcrypt import generate_password_hash, check_password_hash
 # Importa a classe date do módulo datetime para trabalhar com datas.
 from datetime import datetime, date
+import re
 from flask import send_from_directory
 from werkzeug.utils import secure_filename
 from fpdf import FPDF
@@ -144,6 +145,36 @@ def verificar_senha_forte(senha):
     # Se alguma das condições não for atendida, retorna False.
     return False
 
+
+def limpar_texto(valor):
+    if valor is None:
+        return ''
+    return str(valor).strip()
+
+
+def validar_email(email):
+    return bool(re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email))
+
+
+def enviar_mensagem_contato(nome, email_cliente, telefone, mensagem_texto):
+    msg = Message(
+        subject=f"Looma - Contato de {nome}",
+        recipients=['seu.email.para.receber@gmail.com']
+    )
+
+    msg.body = f"""
+    Nova mensagem recebida pelo site:
+
+    Nome: {nome}
+    E-mail: {email_cliente}
+    Telefone: {telefone}
+
+    Mensagem:
+    {mensagem_texto}
+    """
+
+    mail.send(msg)
+
 # Define um decorador que associa a URL raiz ('/') à função 'index'.
 @app.route('/')
 # Define a função 'index' que será executada quando a URL raiz for acessada.
@@ -156,29 +187,20 @@ def contato():
     if request.method == "POST":
         try:
             # Captura dados do formulário
-            nome = request.form['name']  # Atenção: no HTML o name="name"
-            email_cliente = request.form['email']
-            telefone = request.form.get('phone', '')  # Telefone é opcional
-            mensagem_texto = request.form['message']  # Atenção: no HTML o name="message"
+            nome = limpar_texto(request.form.get('name'))
+            email_cliente = limpar_texto(request.form.get('email'))
+            telefone = limpar_texto(request.form.get('phone', ''))
+            mensagem_texto = limpar_texto(request.form.get('message'))
 
-            # Cria a mensagem de e-mail
-            msg = Message(subject=f"Looma - Contato de {nome}",
-                          recipients=['seu.email.para.receber@gmail.com'])  # Para onde vai o e-mail
+            if not nome or not email_cliente or not mensagem_texto:
+                flash("Por favor, preencha nome, e-mail e mensagem.", "error")
+                return redirect(url_for('index', _anchor='contato'))
 
-            # Corpo do e-mail
-            msg.body = f"""
-            Nova mensagem recebida pelo site:
+            if not validar_email(email_cliente):
+                flash("O e-mail informado parece inválido.", "error")
+                return redirect(url_for('index', _anchor='contato'))
 
-            Nome: {nome}
-            E-mail: {email_cliente}
-            Telefone: {telefone}
-
-            Mensagem:
-            {mensagem_texto}
-            """
-
-            # Envia
-            mail.send(msg)
+            enviar_mensagem_contato(nome, email_cliente, telefone, mensagem_texto)
             flash("Mensagem enviada com sucesso! Entraremos em contacto em breve.", "success")
 
         except Exception as e:
@@ -189,6 +211,67 @@ def contato():
         return redirect(url_for('index', _anchor='contato'))
 
     return redirect(url_for('index'))
+
+
+@app.route('/api/v1/health', methods=['GET'])
+def api_health():
+    return jsonify({
+        'status': 'ok',
+        'service': 'looma',
+        'timestamp': datetime.utcnow().isoformat() + 'Z'
+    })
+
+
+@app.route('/api/v1/resumo', methods=['GET'])
+def api_resumo():
+    return jsonify({
+        'guia': [
+            'Crie sua conta em poucos minutos',
+            'Simule seu empréstimo com diferentes cenários',
+            'Confirme sua proposta com transparência',
+            'Acompanhe parcelas e histórico em tempo real'
+        ],
+        'beneficios': [
+            'Simulações instantâneas e liberação rápida',
+            'Taxas claras e sem surpresas',
+            'Acompanhamento inteligente da saúde financeira',
+            'Parcelas personalizáveis para o seu fluxo de caixa'
+        ],
+        'canais': {
+            'telefone': ['(11) 3456-7890', '(11) 99876-5432'],
+            'email': ['contato@loomagestor.com.br', 'suporte@gestorlooma.com.br'],
+            'horario': 'Segunda a Sexta: 8h às 18h | Sábado: 9h às 13h'
+        }
+    })
+
+
+@app.route('/api/v1/contato', methods=['POST'])
+def api_contato():
+    payload = request.get_json(silent=True) or {}
+    nome = limpar_texto(payload.get('name'))
+    email_cliente = limpar_texto(payload.get('email'))
+    telefone = limpar_texto(payload.get('phone', ''))
+    mensagem_texto = limpar_texto(payload.get('message'))
+
+    errors = {}
+    if not nome:
+        errors['name'] = 'Nome é obrigatório.'
+    if not email_cliente:
+        errors['email'] = 'E-mail é obrigatório.'
+    elif not validar_email(email_cliente):
+        errors['email'] = 'E-mail inválido.'
+    if not mensagem_texto:
+        errors['message'] = 'Mensagem é obrigatória.'
+
+    if errors:
+        return jsonify({'status': 'error', 'errors': errors}), 400
+
+    try:
+        enviar_mensagem_contato(nome, email_cliente, telefone, mensagem_texto)
+        return jsonify({'status': 'ok', 'message': 'Mensagem enviada com sucesso.'}), 201
+    except Exception as e:
+        print(f"Erro ao enviar e-mail via API: {e}")
+        return jsonify({'status': 'error', 'message': 'Falha ao enviar mensagem.'}), 500
 
 
 # Define um decorador para a URL '/auth/login', aceitando os métodos GET e POST.
@@ -2187,4 +2270,3 @@ if __name__ == '__main__':
     criar_admin_fixo()
     # Inicia o servidor de desenvolvimento do Flask com o modo de depuração ativado.
     app.run(debug=True)
-
