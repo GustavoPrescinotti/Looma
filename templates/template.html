@@ -4,74 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Looma - Gestão de Créditos</title>
-    <link rel="shortcut icon" href="{{url_for('static', filename='img/icon-looma.png')}}">
-    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
-    <link rel="stylesheet" href="{{url_for('static', filename='css/responsivo.css')}}">
-
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/icon-looma.png') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsivo.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap_overrides.css') }}">
 </head>
-<body>
-    <header class="cabecalho-principal">
-        <a href="{{url_for('index')}}" >
-            <img class="logo" src="{{url_for('static', filename='img/Logo.png')}}" alt="Looma">
-        </a>
-        <nav class="navegacao-principal">
-            <a href="{{url_for('index')}}">Home</a>
-            <a href="/#quem_somos">Quem Somos</a></li>
-            <a href="/#guia">Guia</a></li>
-            <a href="/#beneficios">Benefícios</a></li>
-            <a href="/#contato">Contato</a></li>
-        </nav>
+<body class="bg-light d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm py-2">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}">
+                    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Looma" width="110" class="me-2">
+                </a>
 
-        {% if session['usuario'] %}
-        <a href="{{url_for("logout")}}" class="botao-entrar">Sair</a>
-        {% else %}
-        <a href="{{url_for("login")}}" class="botao-entrar">Login</a>
-        {% endif %}
-        
-        <button class="menu-hamburguer" id="btnMenu" aria-label="Abrir menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal" aria-controls="navbarPrincipal" aria-expanded="false" aria-label="Abrir menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-      
-        <nav class="menu-mobile" id="menuMobile">
-            <button class="fechar-menu" id="btnFechar" aria-label="Fechar menu">&times;</button>
-            
-            <ul>
-                <li><a href="{{url_for('index')}}">Home</a></li>
-                <li><a href="/#quem_somos">Quem Somos</a></li>
-                <li><a href="/#guia">Guia</a></li>
-                <li><a href="/#beneficios">Benefícios</a></li>
-                <li><a href="/#contato">Contato</a></li>
-            </ul>
-           
+                <div class="collapse navbar-collapse" id="navbarPrincipal">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#quem_somos">Quem Somos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#guia">Guia</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#beneficios">Benefícios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#contato">Contato</a></li>
+                    </ul>
+
+                    {% if 'usuario' in session %}
+                    <a href="{{ url_for('logout') }}" class="btn btn-light fw-semibold">Sair</a>
+                    {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-light fw-semibold">Login</a>
+                    {% endif %}
+                </div>
+            </div>
         </nav>
     </header>
 
-    <div class="alert-messages">
+    <main class="flex-grow-1">
+        {% block conteudo %}
+        {% endblock %}
+    </main>
 
-
-    {% block conteudo %}
-    {% endblock %}
-
-    <footer>
-        <div class="conteudo-rodape">
-            <a href="{{url_for('index')}}" class="logo-rodape">
-                <img width="150" src="{{url_for('static', filename='img/Logo do footer.png')}}" alt="Logo Looma">
-            </a>
-            <div class="icones-sociais">
-                <a href="#"><img src="{{url_for('static', filename='img/FACEBOOK.png')}}" alt="Facebook"></a>
-                <a href="#"><img src="{{url_for('static', filename='img/WHATSAPP.png')}}" alt="WhatsApp"></a>
-                <a href="#"><img src="{{url_for('static', filename='img/INSTAGRAM.png')}}" alt="Instagram"></a>
-                <a href="#"><img src="{{url_for('static', filename='img/TWITTER.png')}}" alt="Twitter"></a>
+    <footer class="bg-dark text-light mt-auto">
+        <div class="container py-4">
+            <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+                <a href="{{ url_for('index') }}">
+                    <img width="150" src="{{ url_for('static', filename='img/Logo do footer.png') }}" alt="Logo Looma">
+                </a>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#" class="social-link"><img src="{{ url_for('static', filename='img/FACEBOOK.png') }}" alt="Facebook"></a>
+                    <a href="#" class="social-link"><img src="{{ url_for('static', filename='img/WHATSAPP.png') }}" alt="WhatsApp"></a>
+                    <a href="#" class="social-link"><img src="{{ url_for('static', filename='img/INSTAGRAM.png') }}" alt="Instagram"></a>
+                    <a href="#" class="social-link"><img src="{{ url_for('static', filename='img/TWITTER.png') }}" alt="Twitter"></a>
+                </div>
             </div>
-        </div>
-        <div class="direitos-autorais">
-            <p>&copy; 2025 Looma. Todos os direitos reservados.</p>
+            <hr class="border-secondary my-3">
+            <p class="text-center mb-0">&copy; 2025 Looma. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <script src="{{url_for('static', filename='js/app.js')}}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

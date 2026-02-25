@@ -1,0 +1,24 @@
+:root {
+    --bs-primary: #1f68fe;
+    --bs-primary-rgb: 31, 104, 254;
+}
+
+.hero-section {
+    min-height: 68vh;
+    background: linear-gradient(rgba(14, 26, 71, 0.78), rgba(14, 26, 71, 0.78)),
+        url('/static/img/Banner da home.png') center/cover no-repeat;
+}
+
+.hero-section .display-4 {
+    line-height: 1.2;
+}
+
+.social-link img {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.2s ease;
+}
+
+.social-link:hover img {
+    transform: translateY(-2px);
+}
