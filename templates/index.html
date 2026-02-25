@@ -1,133 +1,134 @@
-{% extends 'template.html' %} {% block conteudo %}
-<main>
-    <section class="secao-apresentacao">
-        <div class="fundo-apresentacao"></div>
-        <div class="conteudo-apresentacao">
-            <h1>Gestão de Créditos<br><strong>Descomplicada</strong></h1>
-            <p>A plataforma que pequenas empresas confiam para administrar<br>suas contas a receber e melhorar sua saúde financeira.</p>
-            <div class="botoes-apresentacao">
-                <a href="{{url_for('cadastro')}}" class="botao botao-destaque">
-                {% if 'usuario' in session %}
-                Dashboard
-                {% else %}
-                Quero me Cadastrar
-                {% endif %}
-                </a>
-            </div>
-        </div>
-    </section>
+{% extends 'template.html' %}
+{% block conteudo %}
+<section class="hero-section text-white d-flex align-items-center">
+    <div class="container text-center py-5">
+        <h1 class="display-4 fw-bold mb-3">Gestão de Créditos <br><span class="text-primary-emphasis">Descomplicada</span></h1>
+        <p class="lead mb-4">A plataforma que pequenas empresas confiam para administrar suas contas a receber e melhorar sua saúde financeira.</p>
+        <a href="{{ url_for('cadastro') }}" class="btn btn-primary btn-lg px-4">
+            {% if 'usuario' in session %}
+            Dashboard
+            {% else %}
+            Quero me cadastrar
+            {% endif %}
+        </a>
+    </div>
+</section>
 
-    <section id="quem_somos" class="secao-sobre-nos">
-        <h2>Quem somos nós?</h2>
-        <p>Na <strong>Looma</strong>, acreditamos que toda pequena empresa merece<br>crescer com segurança e clareza financeira. Somos mais do<br>que uma plataforma de gestão, somos o parceiro estratégico<br>que transforma a complexidade das contas a receber
-            em uma<br>vantagem competitiva para o seu negócio.</p>
-    </section>
+<section id="quem_somos" class="py-5">
+    <div class="container text-center">
+        <h2 class="text-primary fw-bold mb-3">Quem somos nós?</h2>
+        <p class="fs-5 text-secondary mb-0">Na <strong>Looma</strong>, acreditamos que toda pequena empresa merece crescer com segurança e clareza financeira. Somos mais do que uma plataforma de gestão, somos o parceiro estratégico que transforma a complexidade das contas a receber em uma vantagem competitiva para o seu negócio.</p>
+    </div>
+</section>
 
-    <section id="guia" class="secao-guia">
-        <h2>Guia para os Novos Usuários</h2>
-        <p class="subtitulo">Um guia rápido para aproveitar ao máximo nossa plataforma</p>
+<section id="guia" class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+        <h2 class="text-center text-primary fw-bold">Guia para os novos usuários</h2>
+        <p class="text-center text-muted mb-5">Um guia rápido para aproveitar ao máximo nossa plataforma</p>
 
-        <div class="painel-guia">
-            <div class="cartao-guia">
-                <h3>Crie sua conta</h3>
-                <p>Registre-se em menos de <strong>2 minutos</strong> informando seus dados básicos e situação financeira.</p>
-            </div>
-            <div class="cartao-guia cartao-destaque">
-                <h3>Simule seu empréstimo</h3>
-                <p>Experimente diferentes valores e prazos para encontrar a proposta ideal para suas necessidades.</p>
-            </div>
-            <div class="cartao-guia">
-                <h3>Confirme Seu Empréstimo</h3>
-                <p>Analise as condições, confirme seu empréstimo e receba os recursos de forma rápida e segura.</p>
-            </div>
-            <div class="cartao-guia">
-                <h3>Acompanhe e Gerencie</h3>
-                <p>Acesse seu painel para acompanhar parcelas, fazer pagamentos antecipados e ver seu histórico.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="beneficios" class="secao-beneficios">
-        <div class="conteudo-beneficios">
-            <h2>Benefícios da Nossa Consultoria em Crédito</h2>
-            <div class="painel-beneficios">
-                <div class="cartao-beneficio">
-                    <p>Simulações instantâneas e liberação de recursos em até 24 horas.</p>
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h3 class="h5">Crie sua conta</h3>
+                        <p class="mb-0">Registre-se em menos de <strong>2 minutos</strong> informando seus dados básicos e situação financeira.</p>
+                    </div>
                 </div>
-                <div class="cartao-beneficio">
-                    <p>Sem tarifas ocultas ou surpresas - todas as taxas e condições são claramente informadas.</p>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="card h-100 shadow-sm border-primary border-2">
+                    <div class="card-body">
+                        <h3 class="h5">Simule seu empréstimo</h3>
+                        <p class="mb-0">Experimente diferentes valores e prazos para encontrar a proposta ideal para suas necessidades.</p>
+                    </div>
                 </div>
-                <div class="cartao-beneficio">
-                    <p>Acompanhamento inteligente da sua saúde financeira e orientação para melhores condições de empréstimo.</p>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h3 class="h5">Confirme seu empréstimo</h3>
+                        <p class="mb-0">Analise as condições, confirme seu empréstimo e receba os recursos de forma rápida e segura.</p>
+                    </div>
                 </div>
-                <div class="cartao-beneficio">
-                    <p>Opções personalizáveis de parcelamento que se adaptam à sua realidade financeira.</p>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h3 class="h5">Acompanhe e gerencie</h3>
+                        <p class="mb-0">Acesse seu painel para acompanhar parcelas, fazer pagamentos antecipados e ver seu histórico.</p>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="contato" class="secao-contato">
-        <!-- Container de mensagens flash adicionado aqui -->
-        <div class="messages-container">
-            {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
+<section id="beneficios" class="py-5">
+    <div class="container">
+        <h2 class="text-center text-primary fw-bold mb-4">Benefícios da nossa consultoria em crédito</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6"><div class="alert alert-primary h-100 mb-0">Simulações instantâneas e liberação de recursos em até 24 horas.</div></div>
+            <div class="col-12 col-md-6"><div class="alert alert-primary h-100 mb-0">Sem tarifas ocultas ou surpresas - todas as taxas e condições são claramente informadas.</div></div>
+            <div class="col-12 col-md-6"><div class="alert alert-primary h-100 mb-0">Acompanhamento inteligente da sua saúde financeira e orientação para melhores condições de empréstimo.</div></div>
+            <div class="col-12 col-md-6"><div class="alert alert-primary h-100 mb-0">Opções personalizáveis de parcelamento que se adaptam à sua realidade financeira.</div></div>
+        </div>
+    </div>
+</section>
+
+<section id="contato" class="py-5 bg-white border-top">
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="mb-4">
             {% for category, message in messages %}
-            <div class="flash-message flash-{{ category }}">
-                <span class="flash-icon">
-                    {% if category == 'success' %}✓{% elif category == 'error' %}✕{% else %}ℹ{% endif %}
-                </span>
-                <span class="flash-text">{{ message }}</span>
-                <button class="flash-close" onclick="this.parentElement.style.display='none'">&times;</button>
+            <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
             {% endfor %}
-            {% endif %}
-            {% endwith %}
         </div>
+        {% endif %}
+        {% endwith %}
 
-        <div class="container-contato">
-            <div class="informacoes-contato">
-                <h3>Canais de Atendimento:</h3>
-                <div class="item-informacao">
-                    <div class="icone-informacao">📞</div>
-                    <p><strong>Telefone:</strong><br>(11) 3456-7890<br>(11) 99876-5432 (WhatsApp)</p>
-                </div>
-                <div class="item-informacao">
-                    <div class="icone-informacao">📧</div>
-                    <p><strong>Email:</strong><br>contato@loomagestor.com.br<br>suporte@gestorlooma.com.br</p>
-                </div>
-                <div class="item-informacao">
-                    <div class="icone-informacao">⏰</div>
-                    <p><strong>Horário de Atendimento:</strong><br>Segunda a Sexta: 8h às 18h<br>Sábado: 9h às 13h</p>
-                </div>
-                <div class="item-informacao">
-                    <div class="icone-informacao">🏢</div>
-                    <p><strong>Endereço:</strong><br>Av. Paulista, 1234 - Bela Vista<br>São Paulo - SP, 01310-100</p>
-                </div>
+        <div class="row g-4 align-items-start">
+            <div class="col-12 col-lg-5">
+                <h3 class="h4 mb-3">Canais de atendimento</h3>
+                <ul class="list-group shadow-sm">
+                    <li class="list-group-item"><strong>Telefone:</strong><br>(11) 3456-7890<br>(11) 99876-5432 (WhatsApp)</li>
+                    <li class="list-group-item"><strong>Email:</strong><br>contato@loomagestor.com.br<br>suporte@gestorlooma.com.br</li>
+                    <li class="list-group-item"><strong>Horário de atendimento:</strong><br>Segunda a Sexta: 8h às 18h<br>Sábado: 9h às 13h</li>
+                    <li class="list-group-item"><strong>Endereço:</strong><br>Av. Paulista, 1234 - Bela Vista<br>São Paulo - SP, 01310-100</li>
+                </ul>
             </div>
-            <div class="cartao-formulario">
-                <h3>Envie uma Mensagem:</h3>
-                <form action="{{url_for('contato')}}" method="post" class="formulario-contato">
-                    <div class="grupo-formulario">
-                        <label for="name">Nome:</label>
-                        <input type="text" id="name" name="name" required>
+            <div class="col-12 col-lg-7">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="h4 mb-3">Envie uma mensagem</h3>
+                        <form action="{{ url_for('contato') }}" method="post" class="row g-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Nome</label>
+                                <input type="text" id="name" name="name" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="phone" class="form-label">Telefone</label>
+                                <input type="tel" id="phone" name="phone" class="form-control">
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label">Mensagem</label>
+                                <textarea id="message" name="message" rows="4" class="form-control" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+                            </div>
+                        </form>
                     </div>
-                    <div class="grupo-formulario">
-                        <label for="email">Email:</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="grupo-formulario">
-                        <label for="phone">Telefone:</label>
-                        <input type="tel" id="phone" name="phone">
-                    </div>
-                    <div class="grupo-formulario">
-                        <label for="message">Mensagem:</label>
-                        <textarea id="message" name="message" rows="4" required></textarea>
-                    </div>
-                    <button type="submit" class="botao-enviar">Enviar Mensagem</button>
-                </form>
+                </div>
             </div>
         </div>
-    </section>
-</main>
+    </div>
+</section>
 {% endblock %}

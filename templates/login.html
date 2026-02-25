@@ -1,67 +1,56 @@
 {% extends 'template.html' %}
-
 {% block conteudo %}
-<main class="login-page">
-    <div class="cartao-formulario">
-        <h2 class="Cadastroelogin">Login</h2>
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4 p-md-5">
+                        <h2 class="h3 text-center mb-4 text-primary">Login</h2>
 
-        <div class="flash-messages-container">
-            {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-            {% for category, message in messages %}
-            <div class="flash-message flash-{{ category }}">
-                <span class="flash-icon">
-                    {% if category == 'success' %}
-                    ✓
-                    {% elif category == 'error' %}
-                    ✕
-                    {% else %}
-                    ℹ
-                    {% endif %}
-                </span>
-                <span class="flash-text">{{ message }}</span>
-                <button class="flash-close" onclick="this.parentElement.style.display='none'">&times;</button>
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                        <div class="mb-3">
+                            {% for category, message in messages %}
+                            <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        {% endwith %}
+
+                        <form action="" method="post" class="row g-3">
+                            <div class="col-12">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="Digite seu email" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="password" class="form-label">Senha</label>
+                                <input type="password" id="password" name="password" class="form-control" placeholder="Digite sua senha" required>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="termos" required>
+                                    <label class="form-check-label small" for="termos">Ao acessar e utilizar o website, você concorda com os Termos de Uso e a Política de Privacidade.</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="promo" required>
+                                    <label class="form-check-label small" for="promo">Você é responsável por manter a confidencialidade das informações da sua conta.</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12 d-flex flex-column flex-sm-row gap-2 pt-2">
+                                <a href="{{ url_for('cadastro') }}" class="btn btn-outline-primary w-100">Cadastrar-se</a>
+                                <button type="submit" class="btn btn-primary w-100" id="btnLogin">Entrar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
-            {% endfor %}
-            {% endif %}
-            {% endwith %}
         </div>
-        <br>
-        <form action="" method="post">
-            <div class="grupo-formulario">
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" placeholder="Digite seu email" required>
-            </div>
-            <div class="grupo-formulario">
-                <label for="password">Senha:</label>
-                <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
-            </div>
-
-            <div class="grupo-termos">
-                <div class="checkbox">
-                    <input type="checkbox" id="termos" required>
-                    <label for="termos" class="termos">
-                        Ao acessar e utilizar o website, você concorda em ficar
-                        vinculado a estes Termos de Uso e a nossa Política de Privacidade, que está incorporada aqui
-                        por referência.
-                    </label>
-                </div> <br>
-
-                <div class="checkbox">
-                    <input type="checkbox" id="promo" required>
-                    <label for="promo" class="promo">Para acessar alguns recursos da Plataforma, poderá ser
-                        necessário criar uma conta. Você é responsável por manter a confidencialidade das
-                        informações de sua conta, incluindo sua senha, e por toda e qualquer atividade que ocorra
-                        sob sua conta.</label>
-                </div><br>
-            </div>
-
-            <div class="BotaoFormulario">
-                <a href="{{url_for('cadastro')}}" class="BotaoCadastrar">Cadastrar-se</a>
-                <button type="submit" class="BotaoLogin" id="btnLogin">Logar</button>
-            </div>
-        </form>
     </div>
-</main>
-
+</section>
 {% endblock %}
